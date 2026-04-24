@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progresif Macan 138 - VIP Injector</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #f4f4f5; }
+        .bg-glow { background: radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.15) 0%, transparent 70%); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 bg-glow">
+
+    <div id="panel" class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="p-6 bg-gradient-to-r from-orange-600/20 to-transparent border-b border-white/5">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center shadow-lg shadow-orange-600/30">
+                    <i data-lucide="zap" class="text-black"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black italic tracking-tighter uppercase">Progresif <span class="text-orange-500">Macan 138</span></h1>
+                    <p class="text-[10px] text-zinc-500 font-bold tracking-widest uppercase">Universal Injection Panel V.4.0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main UI -->
+        <div id="form-container" class="p-6 space-y-5">
+            <!-- Username -->
+            <div class="space-y-2">
+                <label class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block px-1">Identification</label>
+                <div class="relative">
+                    <input type="text" id="username" placeholder="Ketik username..." 
+                        class="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500/50 text-orange-400 font-mono transition-all">
+                </div>
+            </div>
+
+            <!-- Double Grid -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block px-1">Scatter</label>
+                    <select id="scatter" class="w-full bg-black border border-zinc-800 rounded-xl px-3 py-3 text-sm font-bold text-zinc-300 focus:outline-none focus:border-orange-500/50 appearance-none">
+                        <option value="OFF">OFF</option>
+                        <option value="ON">ON</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block px-1">Provider</label>
+                    <select id="provider" class="w-full bg-black border border-zinc-800 rounded-xl px-3 py-3 text-sm font-bold text-zinc-300 focus:outline-none focus:border-orange-500/50 appearance-none">
+                        <option value="Pragmatic">Pragmatic</option>
+                        <option value="PG Soft">PG Soft</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Game -->
+            <div class="space-y-2">
+                <label class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block px-1">Pilih Game</label>
+                <select id="game" class="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-sm font-bold text-zinc-300 focus:outline-none focus:border-orange-500/50 appearance-none">
+                    <option>Mahjong Ways 1</option>
+                    <option>Mahjong Ways 2</option>
+                    <option>Wild Bandito</option>
+                    <option>Wild Bounty</option>
+                    <option>Mafia Mayhem</option>
+                    <option>Wild Ape</option>
+                    <option class="text-orange-500">Gates Of Olympus ×1000</option>
+                </select>
+            </div>
+
+            <!-- Multiplier -->
+            <div class="space-y-2">
+                <label class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block px-1">Perkalian Zeus</label>
+                <select id="multiplier" class="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 text-sm font-bold text-zinc-300 focus:outline-none focus:border-orange-500/50 appearance-none">
+                    <option value="×50">×50</option>
+                    <option value="×100">×100</option>
+                    <option value="×250">×250</option>
+                    <option value="×500">×500</option>
+                    <option value="×1000">×1000</option>
+                </select>
+            </div>
+
+            <!-- Progress Area -->
+            <div id="injecting-ui" class="hidden space-y-3 pt-2">
+                <div class="flex justify-between items-end">
+                    <span id="status-text" class="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Menyiapkan...</span>
+                    <span id="percent-text" class="text-xl font-black italic">0%</span>
+                </div>
+                <div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-orange-500 to-orange-400 w-0 transition-all duration-100 shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+                </div>
+            </div>
+
+            <!-- Button -->
+            <button id="inject-btn" onclick="startInjection()" class="w-full bg-gradient-to-r from-orange-600 to-orange-400 py-4 rounded-xl text-black font-black uppercase tracking-widest shadow-xl shadow-orange-600/20 hover:scale-[1.01] active:scale-[0.98] transition-all">
+                INJECT NOW
+            </button>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-ui" class="hidden p-8 text-center space-y-6">
+            <div class="mx-auto w-20 h-20 bg-green-500/10 border border-green-500/30 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(34,197,94,0.2)]">
+                <i data-lucide="check-circle" class="text-green-500 w-10 h-10"></i>
+            </div>
+            <div class="space-y-4">
+                <h2 class="text-2xl font-black text-white uppercase italic">Injeksi Sukses!</h2>
+                <div class="p-6 bg-black border border-green-500/30 rounded-2xl">
+                    <p class="text-zinc-400 text-sm mb-1">Username: <span id="display-username" class="text-green-400 font-bold"></span></p>
+                    <p class="text-green-500 text-xs font-bold uppercase tracking-wider leading-relaxed">Berhasil Inject Presentase Kemenangan</p>
+                </div>
+            </div>
+            <button onclick="window.location.reload()" class="w-full py-3 bg-zinc-800 rounded-xl text-zinc-400 text-xs font-bold uppercase tracking-widest hover:bg-zinc-700 transition-colors">
+                Kembali ke Panel
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="p-4 bg-black/50 border-t border-white/5 flex justify-between items-center px-6">
+            <div class="flex items-center gap-2">
+                <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                <span class="text-[9px] uppercase font-bold text-zinc-500 tracking-tighter">Server Connected</span>
+            </div>
+            <span class="text-[9px] font-mono text-zinc-600 uppercase">Secure AES-256</span>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        function startInjection() {
+            const user = document.getElementById('username').value;
+            const scatter = document.getElementById('scatter').value;
+            const game = document.getElementById('game').value;
+
+            if (!user) {
+                alert('Masukkan username bosku!');
+                return;
+            }
+
+            // UI Changes
+            document.getElementById('inject-btn').classList.add('hidden');
+            document.getElementById('injecting-ui').classList.remove('hidden');
+            
+            const progressBar = document.getElementById('progress-bar');
+            const percentText = document.getElementById('percent-text');
+            const statusText = document.getElementById('status-text');
+
+            let progress = 0;
+            const messages = [
+                {p: 0, m: "Inisialisasi server..."},
+                {p: 20, m: "Mencari user " + user + "..."},
+                {p: 40, m: "Scatter " + scatter + " sedang di proses..."},
+                {p: 60, m: "Syncronizing " + game + "..."},
+                {p: 80, m: "Finalizing injection..."},
+                {p: 100, m: "Done!"}
+            ];
+
+            const interval = setInterval(() => {
+                progress += 1;
+                progressBar.style.width = progress + '%';
+                percentText.innerText = progress + '%';
+
+                const msg = messages.find(m => m.p === progress);
+                if (msg) statusText.innerText = msg.m;
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('form-container').classList.add('hidden');
+                        document.getElementById('success-ui').classList.remove('hidden');
+                        document.getElementById('display-username').innerText = user;
+                    }, 500);
+                }
+            }, 60);
+        }
+    </script>
+</body>
+</html>
